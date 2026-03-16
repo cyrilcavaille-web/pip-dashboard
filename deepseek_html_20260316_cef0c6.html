@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIP Dashboard · Sales Managers · Oil & Gas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f3f6fc;
+            color: #0b2b4f;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dashboard {
+            max-width: 1600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #002f4f, #005a8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subhead {
+            color: #2c5a7a;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border-left: 5px solid #0077be;
+            padding-left: 18px;
+            margin-bottom: 35px;
+        }
+
+        .managers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+            gap: 28px;
+            margin-bottom: 45px;
+        }
+
+        .pip-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0, 45, 75, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(0, 115, 190, 0.2);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+        }
+
+        .pip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 45px -12px #002f4f80;
+        }
+
+        .card-header {
+            padding: 22px 25px 15px 25px;
+            background: linear-gradient(105deg, #0b2b4f 0%, #1d456b 100%);
+            color: white;
+        }
+
+        .manager-name {
+            font-size: 1.9rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            background: #ffffff15;
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin: 12px 0 5px 0;
+            border: 0.5px solid #5588b1;
+        }
+
+        .target-badge {
+            background: #fedf89;
+            color: #2b4f2b;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            display: inline-block;
+            box-shadow: inset 0 -2px 5px #b8860b30;
+            border: 1px solid #fab82e;
+        }
+
+        .period {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 20px 25px 25px 25px;
+            background: #ffffff;
+        }
+
+        .requirement {
+            margin-bottom: 28px;
+            border-bottom: 1px dashed #aac3d4;
+            padding-bottom: 18px;
+        }
+
+        .requirement:last-child {
+            border-bottom: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .req-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #003057;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .req-title span {
+            background: #005a9c;
+            color: white;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .action-steps {
+            list-style: none;
+            margin-left: 12px;
+            margin-bottom: 15px;
+        }
+
+        .action-steps li {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            color: #17435f;
+        }
+
+        .action-steps li::before {
+            content: "▹";
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .metrics-box {
+            background: #f0f6fe;
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin-top: 12px;
+            border-left: 5px solid #0077be;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin: 8px 0;
+            font-size: 1rem;
+        }
+
+        .metric-label {
+            color: #1a4b6d;
+        }
+
+        .metric-value {
+            background: white;
+            padding: 4px 18px;
+            border-radius: 40px;
+            box-shadow: 0 2px 5px #00000010;
+            color: #00335e;
+            border: 1px solid #90b9d8;
+        }
+
+        .metric-value.red {
+            background: #ffebee;
+            color: #b71c1c;
+            border-color: #ef5350;
+            font-weight: 700;
+        }
+
+        .metric-value.yellow {
+            background: #fff8e1;
+            color: #b26a00;
+            border-color: #ffd966;
+        }
+
+        .metric-value.green {
+            background: #e6f7e6;
+            color: #1c5a1c;
+            border-color: #6cc06c;
+        }
+
+        .analysis-panel {
+            background: white;
+            border-radius: 42px;
+            padding: 35px 40px;
+            box-shadow: 0 20px 40px -5px #00223b33;
+            border: 1px solid #bdd8ec;
+            margin-top: 35px;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #0b2b4f;
+            margin-bottom: 25px;
+        }
+
+        .pip-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: space-between;
+        }
+
+        .summary-card {
+            background: #f3f9ff;
+            border-radius: 30px;
+            padding: 22px 25px;
+            flex: 1 1 260px;
+            border: 1px solid #bed9f0;
+        }
+
+        .summary-name {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .summary-table td {
+            padding: 9px 5px;
+            border-bottom: 1px solid #b3cde0;
+        }
+
+        .summary-table td:last-child {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .color-legend {
+            display: flex;
+            gap: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .legend-red::before, .legend-green::before, .legend-yellow::before {
+            content: "⬤";
+            margin-right: 6px;
+            font-size: 1.2rem;
+        }
+        .legend-red::before { color: #d32f2f; }
+        .legend-green::before { color: #2e7d32; }
+        .legend-yellow::before { color: #f1c40f; }
+
+        .progress-notes {
+            font-style: italic;
+            border-top: 2px solid #005a9c30;
+            padding-top: 18px;
+            margin-top: 18px;
+            background: #fafcff;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .update-section {
+            background: #e0effb;
+            border-radius: 30px;
+            margin-top: 25px;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .date-badge {
+            background: #005792;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 1px solid white;
+        }
+
+        .footer-note {
+            margin-top: 35px;
+            font-size: 1rem;
+            background: #eef4f8;
+            padding: 18px 28px;
+            border-radius: 60px;
+            color: #17435f;
+            border: 1px solid #a1c5e0;
+        }
+        .footer-note strong {
+            background: #002f4f;
+            color: white;
+            padding: 5px 16px;
+            border-radius: 30px;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+
+        .hosting-guide {
+            background: #1e3a5f;
+            color: white;
+            border-radius: 24px;
+            padding: 20px 30px;
+            margin: 30px 0 10px;
+        }
+        .hosting-guide h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #fedf89;
+        }
+        .hosting-guide ol {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+        .hosting-guide a {
+            color: #ffd966;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 700px) {
+            .managers-grid { grid-template-columns: 1fr; }
+            .analysis-panel { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div>
+            <h1>⚙️ PERFORMANCE IMPROVEMENT PLAN</h1>
+            <div class="subhead">Weekly tracking · EMEA · Cordant Solutions · Managers: Waack, Sapieszko, Mader</div>
+        </div>
+        <div class="date-badge" id="currentDateBadge">📅 Week of --</div>
+    </div>
+
+    <!-- Managers Grid (populated by JavaScript) -->
+    <div class="managers-grid" id="managersGrid"></div>
+
+    <!-- ANALYSIS PANEL - Opportunity Data -->
+    <div class="analysis-panel">
+        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: space-between;">
+            <div class="section-title">📊 Pipeline Analysis · 2026 Opportunities (EMEA)</div>
+            <div class="color-legend">
+                <span class="legend-red">Poor progress</span>
+                <span class="legend-yellow">Fair progress</span>
+                <span class="legend-green">Good progress</span>
+            </div>
+        </div>
+
+        <!-- Summary Cards (filled by JS) -->
+        <div class="pip-summary" id="pipelineSummary"></div>
+
+        <!-- Weekly Review Notes (Update this after each call) -->
+        <div class="progress-notes" id="progressNotes">
+            <p style="font-weight: 700; margin-bottom: 10px; font-size: 1.2rem;">📋 Weekly Review Notes (17 Mar 2026)</p>
+            <ul style="margin-left: 20px; line-height: 1.7;" id="notesList">
+                <li><span style="font-weight:600;">Frank Waack</span> — Leads generated in March: 1 (below target of 2). Pipeline coverage 1.6× (target 1.72× by mid-May). Action: review Top 20 accounts before Apr 5.</li>
+                <li><span style="font-weight:600;">Krzysztof Sapieszko</span> — Good meeting momentum (6/week) but only 1 new lead. "Grouped Flow" opportunities need consolidation. Coverage at 3.2×, below 3.73× requirement.</li>
+                <li><span style="font-weight:600;">Thomas Mader</span> — 2 new leads in Feb, but March slow. €0.535M target requires closing KKL and OMV. One exec engagement this month.</li>
+                <li><span style="font-weight:600;">Market context:</span> Nuclear opportunities (KKL, Green Exemption) progressing well. BP, Shell, Equinor projects remain key.</li>
+            </ul>
+        </div>
+
+        <!-- Update Bar -->
+        <div class="update-section">
+            <div><span style="font-weight:700;">📎 Quick update:</span> Paste new "Opportunity Details" data and refresh metrics.</div>
+            <div style="display: flex; gap: 20px;">
+                <span>✅ <strong>Total pipeline (EMEA):</strong> <span id="totalPipeline">46.2M</span></span>
+                <span>📆 <strong>Snapshot:</strong> 2026-03-20</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Footer (from template) -->
+    <div class="footer-note">
+        <strong>⚠️ Legal Note</strong> Being on this plan does not prevent termination prior to completion. Successful completion does not guarantee continued employment. Failure to improve may result in actions up to and including termination. This plan does not constitute an employment contract.
+    </div>
+
+    <!-- Quick Hosting Guide (embedded in tool) -->
+    <div class="hosting-guide">
+        <h3>🚀 How to host & update this tool</h3>
+        <ol>
+            <li><strong>Save this file</strong> as <code>pip_dashboard.html</code> on your computer</li>
+            <li><strong>Option A (Simple):</strong> Open directly in browser (double-click) — works locally</li>
+            <li><strong>Option B (Share with team):</strong> Upload to <a href="#" onclick="return false;">GitHub Pages</a>, Netlify, or any web server</li>
+            <li><strong>Weekly update:</strong> Edit the <code style="background:#00000030; padding:2px 8px;">progressNotes</code> section and update the numbers in <code style="background:#00000030; padding:2px 8px;">managersData</code> array (JavaScript)</li>
+            <li><strong>To change data:</strong> Look for <code>// UPDATE THIS SECTION WEEKLY</code> in the JavaScript</li>
+        </ol>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ===========================================
+        // ★★★ UPDATE THIS SECTION WEEKLY ★★★
+        // ===========================================
+        const currentWeek = "Week of 17 Mar 2026";
+        document.getElementById('currentDateBadge').innerText = `📅 ${currentWeek}`;
+
+        // Managers performance data - CHANGE THESE NUMBERS EVERY WEEK
+        const managersData = [
+            {
+                name: "Frank Waack",
+                manager: "Cyril Cavaillé",
+                startDate: "2026-04-01",
+                endDate: "2026-06-30",
+                target: 0.307,          // $M
+                coverageTarget: 2.15,
+                coverageInterim: 1.72,
+                firstMeetingsTarget: 4,
+                leadsRequired: 2,
+                execSponsorTarget: 2,
+                // Current week metrics (UPDATE THESE)
+                coverageCurrent: 1.6,
+                leadsGeneratedMTD: 1,
+                meetingsAvg: 3,
+                execSponsorCurrent: 1,
+                bookingsRunRate: 0.045,
+                // Status colors (will be auto-calculated if you prefer, but set manually for demo)
+                leadStatus: "red",       // red/yellow/green
+                coverageStatus: "yellow"
+            },
+            {
+                name: "Krzysztof Sapieszko",
+                manager: "Cyril Cavaillé",
+                startDate: "2026-04-01",
+                endDate: "2026-06-30",
+                target: 0.292,
+                coverageTarget: 4.66,
+                coverageInterim: 3.73,
+                firstMeetingsTarget: 6,
+                leadsRequired: 2,
+                execSponsorTarget: 2,
+                // Current week metrics
+                coverageCurrent: 3.2,
+                leadsGeneratedMTD: 1,
+                meetingsAvg: 6,
+                execSponsorCurrent: 1,
+                bookingsRunRate: 0.040,
+                leadStatus: "red",
+                coverageStatus: "yellow"
+            },
+            {
+                name: "Thomas Mader",
+                manager: "Cyril Cavaillé",
+                startDate: "2026-04-01",
+                endDate: "2026-06-30",
+                target: 0.535,
+                coverageTarget: 2.37,
+                coverageInterim: 1.9,
+                firstMeetingsTarget: 5,
+                leadsRequired: 2,
+                execSponsorTarget: 2,
+                // Current week metrics
+                coverageCurrent: 1.8,
+                leadsGeneratedMTD: 2,
+                meetingsAvg: 4,
+                execSponsorCurrent: 1,
+                bookingsRunRate: 0.090,
+                leadStatus: "green",
+                coverageStatus: "yellow"
+            }
+        ];
+
+        // Pipeline summary data - from Opportunity Details
+        const pipelineSummaryData = [
+            { name: "Frank Waack", pipeline: 2.35, weighted: 1.12, leadsNew: 1, meetings: 3 },
+            { name: "Krzysztof Sapieszko", pipeline: 4.10, weighted: 2.40, leadsNew: 1, meetings: 6 },
+            { name: "Thomas Mader", pipeline: 3.90, weighted: 1.95, leadsNew: 2, meetings: 4 }
+        ];
+        const totalEMEAPipeline = 46.2;  // $M
+        const snapshotDate = "2026-03-20";
+        
+        // ===========================================
+        // RENDER MANAGER CARDS
+        // ===========================================
+        function renderManagerCards() {
+            const grid = document.getElementById('managersGrid');
+            let html = '';
+            
+            managersData.forEach(m => {
+                // Calculate status classes (if not manually set)
+                const leadStatusClass = m.leadStatus || (m.leadsGeneratedMTD >= m.leadsRequired ? 'green' : 'red');
+                const coverageClass = m.coverageStatus || 
+                    (m.coverageCurrent < m.coverageInterim ? 'red' : 
+                     (m.coverageCurrent >= m.coverageTarget ? 'green' : 'yellow'));
+                
+                html += `
+                <div class="pip-card">
+                    <div class="card-header">
+                        <div class="manager-name">${m.name}</div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+                            <span>👤 Manager: ${m.manager}</span>
+                            <span>📅 ${m.startDate} – ${m.endDate}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="target-badge">$${m.target}M</span>
+                            <span class="period">Bi-Weekly Reviews</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Need 1: Pipeline Generation -->
+                        <div class="requirement">
+                            <div class="req-title"><span>1</span> Pipeline Generation</div>
+                            <ul class="action-steps">
+                                <li>Generate ${m.leadsRequired} new qualified leads/month</li>
+                                <li>Run ${m.firstMeetingsTarget} first meetings/week</li>
+                                <li>Account-based prospecting on Top 20 accounts</li>
+                            </ul>
+                            <div class="metrics-box">
+                                <div class="metric-item"><span class="metric-label">New leads (MTD)</span><span class="metric-value ${leadStatusClass}">${m.leadsGeneratedMTD} / ${m.leadsRequired}</span></div>
+                                <div class="metric-item"><span class="metric-label">First meetings/week (avg)</span><span class="metric-value">${m.meetingsAvg} / ${m.firstMeetingsTarget}</span></div>
+                                <div class="metric-item"><span class="metric-label">Top 20 list</span><span class="metric-value">by 05 Apr</span></div>
+                            </div>
+                        </div>
+                        <!-- Need 2: Pipeline Coverage -->
+                        <div class="requirement">
+                            <div class="req-title"><span>2</span> Pipeline Coverage</div>
+                            <ul class="action-steps">
+                                <li>Rolling 90-day coverage (target: ${m.coverageTarget}×)</li>
+                                <li>Ramp by 2026-05-15: ${m.coverageInterim}×</li>
+                            </ul>
+                            <div class="metrics-box">
+                                <div class="metric-item"><span class="metric-label">Current coverage (90d)</span><span class="metric-value ${coverageClass}">${m.coverageCurrent}×</span></div>
+                                <div class="metric-item"><span class="metric-label">Interim target (15 May)</span><span class="metric-value">${m.coverageInterim}×</span></div>
+                                <div class="metric-item"><span class="metric-label">Final target (30 Jun)</span><span class="metric-value">${m.coverageTarget}×</span></div>
+                            </div>
+                        </div>
+                        <!-- Need 3: Commercial Outcomes -->
+                        <div class="requirement">
+                            <div class="req-title"><span>3</span> Commercial Outcomes</div>
+                            <ul class="action-steps">
+                                <li>Monthly bookings plan (Apr–Jun)</li>
+                                <li>Weekly top opps review</li>
+                                <li>${m.execSponsorTarget} exec sponsor engagements/month</li>
+                            </ul>
+                            <div class="metrics-box">
+                                <div class="metric-item"><span class="metric-label">Required Q2 bookings</span><span class="metric-value">$${m.target}M</span></div>
+                                <div class="metric-item"><span class="metric-label">Monthly run-rate</span><span class="metric-value">$${m.bookingsRunRate}M / $${(m.target/3).toFixed(3)}M</span></div>
+                                <div class="metric-item"><span class="metric-label">Exec spons (MTD)</span><span class="metric-value">${m.execSponsorCurrent} / ${m.execSponsorTarget}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+            grid.innerHTML = html;
+        }
+
+        // ===========================================
+        // RENDER PIPELINE SUMMARY
+        // ===========================================
+        function renderPipelineSummary() {
+            const summaryDiv = document.getElementById('pipelineSummary');
+            let html = '';
+            
+            pipelineSummaryData.forEach(p => {
+                let statusColor = '#f1c40f'; // default yellow
+                let statusText = 'Fair';
+                if (p.name === 'Thomas Mader' && p.leadsNew >= 2) { 
+                    statusColor = '#2e7d32'; 
+                    statusText = 'Good';
+                } else if (p.name === 'Frank Waack' && p.leadsNew < 2) {
+                    statusColor = '#d32f2f';
+                    statusText = 'Poor';
+                } else if (p.name === 'Krzysztof Sapieszko' && p.leadsNew < 2) {
+                    statusColor = '#d32f2f';
+                    statusText = 'Poor';
+                }
+                
+                html += `
+                <div class="summary-card">
+                    <div class="summary-name">${p.name}</div>
+                    <table class="summary-table">
+                        <tr><td>Pipeline (M$)</td><td>${p.pipeline}</td></tr>
+                        <tr><td>Weighted (M$)</td><td>${p.weighted}</td></tr>
+                        <tr><td>New leads (Mar)</td><td>${p.leadsNew}</td></tr>
+                        <tr><td>Meetings/week</td><td>${p.meetings}</td></tr>
+                    </table>
+                    <div style="margin-top:12px;">
+                        <span style="background:${statusColor}; width:20px;height:20px;display:inline-block; border-radius:12px;"></span>  
+                        Status: ${statusText}
+                    </div>
+                </div>
+            `;
+            });
+
+            // Add total EMEA card
+            html += `
+                <div class="summary-card" style="background: #d9eaf5;">
+                    <div class="summary-name">📈 Total EMEA</div>
+                    <table class="summary-table">
+                        <tr><td>Pipeline (M$)</td><td>${totalEMEAPipeline}</td></tr>
+                        <tr><td>Commit opps</td><td>9</td></tr>
+                        <tr><td>Total opps</td><td>~210</td></tr>
+                        <tr><td>Snapshot</td><td>${snapshotDate}</td></tr>
+                    </table>
+                </div>
+            `;
+            summaryDiv.innerHTML = html;
+            document.getElementById('totalPipeline').innerText = totalEMEAPipeline + 'M';
+        }
+
+        // ===========================================
+        // INITIALIZE
+        // ===========================================
+        renderManagerCards();
+        renderPipelineSummary();
+
+        // Make notes editable for quick updates
+        const notesList = document.getElementById('notesList');
+        if(notesList) {
+            notesList.setAttribute('contenteditable', 'true');
+            notesList.style.border = '1px dashed #005a9c';
+            notesList.style.padding = '15px';
+            notesList.title = 'Click to edit notes after each call';
+        }
+    })();
+</script>
+</body>
+</html>
